@@ -28,7 +28,7 @@ if ($action == 'list') {
 }
 
 if ($action == 'get_single') {
-    $id = intval($_GET['id']);
+    $id = intval($_GET['id'] ?? 0);
 
     $query = mysqli_query($conn, "SELECT * FROM mahasiswa WHERE id = $id");
     $data = mysqli_fetch_assoc($query);
@@ -40,10 +40,10 @@ if ($action == 'get_single') {
 if ($action == 'save') {
     $id = $_POST['id'] ?? '';
 
-    $nim = mysqli_real_escape_string($conn, $_POST['nim']);
-    $nama = mysqli_real_escape_string($conn, $_POST['nama']);
-    $jurusan = mysqli_real_escape_string($conn, $_POST['jurusan']);
-    $email = mysqli_real_escape_string($conn, $_POST['email']);
+    $nim = mysqli_real_escape_string($conn, $_POST['nim'] ?? '');
+    $nama = mysqli_real_escape_string($conn, $_POST['nama'] ?? '');
+    $jurusan = mysqli_real_escape_string($conn, $_POST['jurusan'] ?? '');
+    $email = mysqli_real_escape_string($conn, $_POST['email'] ?? '');
 
     if (empty($id)) {
         $sql = "INSERT INTO mahasiswa (nim, nama, jurusan, email)
@@ -105,7 +105,7 @@ if ($action == 'list_dosen') {
 // DOSEN: GET SINGLE
 // ==========================================
 if ($action == 'get_single_dosen') {
-    $id = intval($_GET['id']);
+    $id = intval($_GET['id'] ?? 0);
 
     $query = mysqli_query($conn, "SELECT * FROM dosen WHERE id = $id");
     $data = mysqli_fetch_assoc($query);
@@ -120,8 +120,8 @@ if ($action == 'get_single_dosen') {
 if ($action == 'save_dosen') {
     $id = $_POST['id'] ?? '';
 
-    $nama = mysqli_real_escape_string($conn, $_POST['nama']);
-    $alamat = mysqli_real_escape_string($conn, $_POST['alamat']);
+    $nama = mysqli_real_escape_string($conn, $_POST['nama'] ?? '');
+    $alamat = mysqli_real_escape_string($conn, $_POST['alamat'] ?? '');
 
     if (empty($id)) {
         $sql = "INSERT INTO dosen (nama, alamat)
@@ -186,7 +186,7 @@ if ($action == 'list_matkul') {
 // MATKUL: GET SINGLE
 // ==========================================
 if ($action == 'get_single_matkul') {
-    $id = intval($_GET['id']);
+    $id = intval($_GET['id'] ?? 0);
 
     $query = mysqli_query($conn, "SELECT * FROM matkul WHERE id = $id");
     $data = mysqli_fetch_assoc($query);
@@ -201,8 +201,8 @@ if ($action == 'get_single_matkul') {
 if ($action == 'save_matkul') {
     $id = $_POST['id'] ?? '';
 
-    $matkul = mysqli_real_escape_string($conn, $_POST['matkul']);
-    $sks = intval($_POST['sks']);
+    $matkul = mysqli_real_escape_string($conn, $_POST['matkul'] ?? '');
+    $sks = intval($_POST['sks'] ?? 0);
 
     if (empty($id)) {
         $sql = "INSERT INTO matkul (matkul, sks)
@@ -280,7 +280,7 @@ if ($action == 'list_jadwal') {
 // JADWAL: GET SINGLE
 // ==========================================
 if ($action == 'get_single_jadwal') {
-    $id = intval($_GET['id']);
+    $id = intval($_GET['id'] ?? 0);
 
     $query = mysqli_query($conn, "SELECT * FROM jadwal WHERE id = $id");
     $data = mysqli_fetch_assoc($query);
@@ -295,10 +295,10 @@ if ($action == 'get_single_jadwal') {
 if ($action == 'save_jadwal') {
     $id = $_POST['id'] ?? '';
 
-    $id_dosen = intval($_POST['id_dosen']);
-    $id_matkul = intval($_POST['id_matkul']);
-    $waktu = mysqli_real_escape_string($conn, $_POST['waktu']);
-    $ruang = mysqli_real_escape_string($conn, $_POST['ruang']);
+    $id_dosen = intval($_POST['id_dosen'] ?? 0);
+    $id_matkul = intval($_POST['id_matkul'] ?? 0);
+    $waktu = mysqli_real_escape_string($conn, $_POST['waktu'] ?? '');
+    $ruang = mysqli_real_escape_string($conn, $_POST['ruang'] ?? '');
 
     if (empty($id)) {
         $sql = "INSERT INTO jadwal (id_dosen, id_matkul, waktu, ruang)
